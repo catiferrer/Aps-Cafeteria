@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cafeteria a l'Escola · APS · Projecte Direcció 2026–2030</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brown-dark: #4a2e1a;
+    --brown-mid: #7a4f2d;
+    --brown-warm: #b07d4b;
+    --brown-light: #d4a76a;
+    --beige-dark: #e8d5b0;
+    --beige-mid: #f2e8d0;
+    --beige-light: #faf5eb;
+    --green-accent: #5a7a3a;
+    --green-light: #7a9a55;
+    --green-pale: #d8e8c5;
+    --text-dark: #2c1a0e;
+    --text-mid: #5a3e28;
+    --white: #fff;
+    --c1: #c0392b; --c1-pale: #fdecea;
+    --c2: #e67e22; --c2-pale: #fef3e8;
+    --c3: #27ae60; --c3-pale: #eafaf1;
+    --c4: #2980b9; --c4-pale: #ebf5fb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Lato', sans-serif; background: var(--beige-light); color: var(--text-dark); min-height: 100vh; }
+
+  header {
+    background: linear-gradient(135deg, var(--brown-dark) 0%, var(--brown-mid) 60%, var(--green-accent) 100%);
+    padding: 2rem 2.5rem 1.5rem; position: relative; overflow: hidden;
+  }
+  header::before {
+    content: ''; position: absolute; top:0;left:0;right:0;bottom:0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity:0.5;
+  }
+  .header-inner { position: relative; z-index: 1; }
+  .project-label { font-family:'Lato',sans-serif; font-weight:700; font-size:.75rem; letter-spacing:.25em; text-transform:uppercase; color:var(--brown-light); margin-bottom:.5rem; }
+  header h1 { font-family:'Playfair Display',serif; font-size:clamp(1.6rem,4vw,2.8rem); color:var(--beige-light); line-height:1.15; font-weight:900; }
+  header h1 span { color:var(--brown-light); }
+  .header-sub { font-size:.85rem; color:var(--beige-dark); margin-top:.5rem; font-weight:300; letter-spacing:.05em; }
+  .coffee-icon { position:absolute; right:2rem; top:50%; transform:translateY(-50%); font-size:5rem; opacity:.15; user-select:none; display:flex; gap:0.5rem; align-items:center; }
+
+  .container { display:flex; min-height:calc(100vh - 130px); }
+
+  aside { width:240px; min-width:240px; background:var(--brown-dark); padding:2rem 0; position:sticky; top:0; height:100vh; overflow-y:auto; display:flex; flex-direction:column; }
+  .nav-area { flex:1; }
+  .aside-illustration { padding:1.5rem; margin-top:auto; opacity:0.55; }
+  .aside-illustration svg { width:100%; height:auto; }
+  .nav-title { font-family:'Playfair Display',serif; font-size:.8rem; letter-spacing:.2em; text-transform:uppercase; color:var(--brown-light); padding:0 1.5rem 1rem; border-bottom:1px solid rgba(176,125,75,.2); margin-bottom:1rem; }
+  .nav-item { display:flex; align-items:center; gap:.75rem; padding:.85rem 1.5rem; cursor:pointer; color:var(--beige-dark); font-size:.88rem; font-weight:400; transition:all .25s; border-left:3px solid transparent; }
+  .nav-item:hover { background:rgba(255,255,255,.06); color:var(--beige-light); }
+  .nav-item.active { background:rgba(90,122,58,.25); color:var(--green-pale); border-left-color:var(--green-light); font-weight:700; }
+  .nav-item .nav-icon { font-size:1.2rem; min-width:1.5rem; text-align:center; }
+
+  main { flex:1; padding:2.5rem 3rem; overflow-y:auto; }
+
+  .section { display:none; animation:fadeIn .4s ease; }
+  .section.active { display:block; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+  .section-header { display:flex; align-items:center; gap:1rem; margin-bottom:2rem; padding-bottom:1rem; border-bottom:2px solid var(--beige-dark); }
+  .section-icon { font-size:2rem; }
+  .section-header h2 { font-family:'Playfair Display',serif; font-size:1.8rem; color:var(--brown-dark); }
+  .section-header p { font-size:.85rem; color:var(--brown-warm); margin-top:.2rem; }
+
+  .info-card { background:var(--white); border-radius:12px; padding:1.5rem 2rem; margin-bottom:1.5rem; border-left:5px solid var(--brown-warm); box-shadow:0 2px 12px rgba(74,46,26,.08); transition:box-shadow .2s; }
+  .info-card:hover { box-shadow:0 4px 20px rgba(74,46,26,.14); }
+  .info-card h3 { font-family:'Playfair Display',serif; font-size:1.05rem; color:var(--brown-dark); margin-bottom:.75rem; display:flex; align-items:center; gap:.5rem; }
+  .card-num { background:var(--brown-warm); color:var(--white); border-radius:50%; width:1.5rem; height:1.5rem; display:flex; align-items:center; justify-content:center; font-size:.7rem; font-weight:700; font-family:'Lato',sans-serif; }
+  .info-card p,.info-card li { font-size:.9rem; color:var(--text-mid); line-height:1.7; }
+  .info-card ul { padding-left:1.2rem; }
+  .info-card li { margin-bottom:.25rem; }
+
+  .badge-list { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.75rem; }
+  .badge { background:var(--green-pale); color:var(--green-accent); border-radius:20px; padding:.25rem .75rem; font-size:.8rem; font-weight:700; border:1px solid var(--green-light); }
+  .process-steps { display:flex; flex-direction:column; gap:.5rem; margin-top:.75rem; }
+  .step { display:flex; align-items:center; gap:.75rem; padding:.5rem .75rem; background:var(--beige-mid); border-radius:8px; font-size:.85rem; color:var(--text-mid); }
+  .step-num { background:var(--brown-warm); color:var(--white); border-radius:50%; width:1.4rem; height:1.4rem; display:flex; align-items:center; justify-content:center; font-size:.7rem; font-weight:700; flex-shrink:0; }
+
+  .student-fields { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1rem; margin-bottom:2rem; }
+  .field-group label { display:block; font-size:.75rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--brown-mid); margin-bottom:.4rem; }
+  .field-group input,.base-input { width:100%; padding:.6rem 1rem; border:2px solid var(--beige-dark); border-radius:8px; font-family:'Lato',sans-serif; font-size:.9rem; color:var(--text-dark); background:var(--white); transition:border-color .2s; }
+  .field-group input:focus,.base-input:focus { outline:none; border-color:var(--brown-warm); }
+  select.base-input { appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23b07d4b' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right .75rem center; padding-right:2.5rem; cursor:pointer; }
+  select.base-input:focus { outline:none; border-color:var(--brown-warm); }
+
+  /* Editable message textareas */
+  .ai-message-edit { width:100%; min-height:140px; padding:.85rem 1rem; border:1.5px solid rgba(90,122,58,0.3); border-radius:10px; font-family:'Lato',sans-serif; font-size:.95rem; color:var(--text-mid); background:rgba(255,255,255,0.7); resize:vertical; line-height:1.75; transition:border-color .2s, background .2s; }
+  .ai-message-edit:focus { outline:none; border-color:var(--green-accent); background:white; }
+  .ai-message-edit::placeholder { color:#aaa; font-style:italic; }
+  .motivational-edit { width:100%; min-height:130px; padding:.85rem 1rem; border:1.5px solid rgba(176,125,75,0.3); border-radius:10px; font-family:'Lato',sans-serif; font-size:1rem; color:var(--text-dark); background:rgba(255,255,255,0.6); resize:vertical; line-height:1.8; transition:border-color .2s, background .2s; }
+  .motivational-edit:focus { outline:none; border-color:var(--brown-warm); background:white; }
+  .motivational-edit::placeholder { color:#aaa; font-style:italic; }
+
+  /* SCALE */
+  .scale-legend { display:flex; gap:1rem; margin-bottom:2rem; background:var(--white); border-radius:10px; padding:1rem 1.5rem; box-shadow:0 2px 8px rgba(74,46,26,.06); flex-wrap:wrap; align-items:center; }
+  .scale-item { display:flex; align-items:center; gap:.5rem; font-size:.85rem; font-weight:700; }
+  .scale-dot { width:1.8rem; height:1.8rem; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:.75rem; font-weight:700; color:white; }
+
+  /* RUBRIC */
+  .rubric-block { background:var(--white); border-radius:12px; margin-bottom:1.5rem; overflow:hidden; box-shadow:0 2px 12px rgba(74,46,26,.08); }
+  .rubric-header { background:linear-gradient(90deg,var(--brown-dark),var(--brown-mid)); color:var(--beige-light); padding:.9rem 1.5rem; font-family:'Playfair Display',serif; font-size:1rem; display:flex; align-items:center; gap:.5rem; }
+  .rubric-table { width:100%; border-collapse:collapse; }
+  .rubric-table thead th { padding:.7rem .5rem; font-size:.82rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; text-align:center; border-bottom:2px solid var(--beige-dark); }
+  .rubric-table thead th:first-child { text-align:left; padding-left:1.5rem; background:var(--beige-mid); color:var(--brown-mid); }
+  .th1 { background:var(--c1-pale)!important; color:var(--c1)!important; }
+  .th2 { background:var(--c2-pale)!important; color:var(--c2)!important; }
+  .th3 { background:var(--c3-pale)!important; color:var(--c3)!important; }
+  .th4 { background:var(--c4-pale)!important; color:var(--c4)!important; }
+  .rubric-table tbody tr { border-bottom:1px solid var(--beige-dark); transition:background .15s; }
+  .rubric-table tbody tr:last-child { border-bottom:none; }
+  .rubric-table tbody tr:hover { background:var(--beige-light); }
+  .rubric-table td { padding:.75rem .5rem; text-align:center; }
+  .rubric-table td:first-child { text-align:left; padding-left:1.5rem; font-size:.88rem; color:var(--text-mid); }
+
+  /* COLORED RADIO */
+  .radio-btn { display:none; }
+  .radio-label { display:inline-flex; align-items:center; justify-content:center; width:2.2rem; height:2.2rem; border:2.5px solid; border-radius:50%; cursor:pointer; font-size:.8rem; font-weight:700; transition:all .2s; }
+  .rl1 { border-color:var(--c1); color:var(--c1); }
+  .rl2 { border-color:var(--c2); color:var(--c2); }
+  .rl3 { border-color:var(--c3); color:var(--c3); }
+  .rl4 { border-color:var(--c4); color:var(--c4); }
+  .radio-label:hover { opacity:.85; transform:scale(1.1); }
+  .radio-btn:checked + .rl1 { background:var(--c1); color:white; box-shadow:0 2px 8px rgba(192,57,43,.4); transform:scale(1.2); }
+  .radio-btn:checked + .rl2 { background:var(--c2); color:white; box-shadow:0 2px 8px rgba(230,126,34,.4); transform:scale(1.2); }
+  .radio-btn:checked + .rl3 { background:var(--c3); color:white; box-shadow:0 2px 8px rgba(39,174,96,.4); transform:scale(1.2); }
+  .radio-btn:checked + .rl4 { background:var(--c4); color:white; box-shadow:0 2px 8px rgba(41,128,185,.4); transform:scale(1.2); }
+
+  .obs-row td { padding:.5rem 1.5rem 1rem!important; }
+  .obs-input { width:100%; padding:.5rem .75rem; border:1px solid var(--beige-dark); border-radius:6px; font-family:'Lato',sans-serif; font-size:.85rem; color:var(--text-dark); background:var(--beige-light); resize:vertical; min-height:50px; transition:border-color .2s; }
+  .obs-input:focus { outline:none; border-color:var(--brown-warm); background:var(--white); }
+  .obs-label-small { font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--brown-light); margin-bottom:.3rem; display:block; }
+
+  /* AI BOX */
+  .ai-box { background:linear-gradient(135deg,#f0f9f4,#e8f4fd); border:2px solid var(--green-accent); border-radius:14px; padding:1.5rem 2rem; margin-bottom:1.5rem; position:relative; overflow:hidden; }
+  .ai-box::before { content:'✨'; position:absolute; top:1rem; right:1.5rem; font-size:2rem; opacity:.3; }
+  .ai-box h3 { font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--green-accent); margin-bottom:1rem; }
+  .ai-message { font-size:.95rem; color:var(--text-mid); line-height:1.8; min-height:60px; white-space:pre-wrap; }
+  .ai-loading { display:flex; align-items:center; gap:.5rem; color:var(--brown-warm); font-style:italic; }
+  .spinner { width:18px; height:18px; border:2px solid var(--beige-dark); border-top-color:var(--brown-warm); border-radius:50%; animation:spin .8s linear infinite; flex-shrink:0; }
+  @keyframes spin { to{transform:rotate(360deg)} }
+
+  .btn-generate { display:inline-flex; align-items:center; gap:.6rem; background:linear-gradient(135deg,var(--green-accent),#3a5a25); color:white; border:none; border-radius:10px; padding:.75rem 1.75rem; font-family:'Lato',sans-serif; font-size:.9rem; font-weight:700; cursor:pointer; transition:all .25s; box-shadow:0 4px 12px rgba(90,122,58,.35); margin-top:1rem; }
+  .btn-generate:hover { transform:translateY(-2px); box-shadow:0 6px 18px rgba(90,122,58,.45); }
+  .btn-generate:disabled { opacity:.6; cursor:not-allowed; transform:none; }
+
+  /* PICTO */
+  .picto-section { background:var(--white); border-radius:12px; margin-bottom:1.5rem; overflow:hidden; box-shadow:0 2px 12px rgba(74,46,26,.08); }
+  .picto-header { padding:.9rem 1.5rem; font-family:'Playfair Display',serif; font-size:1rem; display:flex; align-items:center; gap:.6rem; color:var(--beige-light); }
+  .color1 { background:linear-gradient(90deg,#4a7a3a,#6a9a55); }
+  .color2 { background:linear-gradient(90deg,#7a4f2d,#b07d4b); }
+  .color3 { background:linear-gradient(90deg,#3a6a7a,#5a9ab0); }
+  .color4 { background:linear-gradient(90deg,#7a3a4f,#b05570); }
+  .color5 { background:linear-gradient(90deg,#5a4a2d,#8a7a55); }
+  .picto-table { width:100%; border-collapse:collapse; }
+  .picto-table thead th { background:var(--beige-mid); padding:.7rem .5rem; font-size:.75rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--brown-mid); text-align:center; border-bottom:2px solid var(--beige-dark); }
+  .picto-table thead th:first-child { text-align:left; padding-left:1.5rem; }
+  .picto-table tbody tr { border-bottom:1px solid var(--beige-dark); transition:background .15s; }
+  .picto-table tbody tr:last-child { border-bottom:none; }
+  .picto-table tbody tr:hover { background:var(--beige-light); }
+  .picto-table td { padding:.7rem .5rem; text-align:center; vertical-align:middle; }
+  .picto-table td:first-child { text-align:left; padding-left:1.5rem; font-size:.88rem; color:var(--text-mid); }
+  .picto-check { display:none; }
+  .picto-label { display:inline-flex; flex-direction:column; align-items:center; cursor:pointer; gap:.2rem; padding:.3rem .5rem; border-radius:8px; border:2px solid transparent; transition:all .2s; }
+  .picto-emoji { font-size:1.6rem; line-height:1; transition:transform .2s; }
+  .picto-label:hover { background:var(--beige-light); border-color:var(--beige-dark); }
+  .picto-label:hover .picto-emoji { transform:scale(1.2); }
+  .picto-check:checked + .picto-label { background:var(--green-pale); border-color:var(--green-accent); }
+  .picto-check:checked + .picto-label .picto-emoji { transform:scale(1.3); }
+
+  /* FEELING */
+  .feeling-section { background:var(--white); border-radius:12px; padding:1.5rem 2rem; margin-bottom:1.5rem; box-shadow:0 2px 12px rgba(74,46,26,.08); }
+  .feeling-section h3 { font-family:'Playfair Display',serif; color:var(--brown-dark); margin-bottom:1rem; font-size:1.05rem; }
+  .feeling-faces { display:flex; gap:1rem; justify-content:center; margin-bottom:1rem; flex-wrap:wrap; }
+  .face-radio { display:none; }
+  .face-label { font-size:2.2rem; cursor:pointer; border:3px solid transparent; border-radius:12px; padding:.4rem .6rem; transition:all .2s; display:flex; flex-direction:column; align-items:center; gap:.2rem; }
+  .face-label span { font-size:.65rem; color:var(--brown-light); font-weight:700; text-align:center; white-space:nowrap; }
+  .face-label:hover { border-color:var(--brown-light); background:var(--beige-mid); }
+  .face-radio:checked + .face-label { border-color:var(--green-accent); background:var(--green-pale); }
+  .text-fields-auto { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1rem; }
+  .text-fields-auto label { display:block; font-size:.8rem; font-weight:700; color:var(--brown-mid); text-transform:uppercase; letter-spacing:.1em; margin-bottom:.4rem; }
+  .text-fields-auto textarea { width:100%; min-height:70px; padding:.6rem .85rem; border:2px solid var(--beige-dark); border-radius:8px; font-family:'Lato',sans-serif; font-size:.9rem; color:var(--text-dark); background:var(--beige-light); resize:vertical; transition:border-color .2s; }
+  .text-fields-auto textarea:focus { outline:none; border-color:var(--brown-warm); background:var(--white); }
+
+  /* MOTIVATIONAL */
+  .motivational-box { background:linear-gradient(135deg,#fff9f0,#fef5e7); border:2px solid var(--brown-warm); border-radius:14px; padding:1.5rem 2rem; margin-bottom:1.5rem; position:relative; overflow:hidden; }
+  .motivational-box::before { content:'🌟'; position:absolute; top:1rem; right:1.5rem; font-size:2.5rem; opacity:.25; }
+  .motivational-box h3 { font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--brown-dark); margin-bottom:1rem; }
+  .motivational-message { font-size:1.05rem; color:var(--text-mid); line-height:1.85; min-height:60px; white-space:pre-wrap; }
+
+  /* AUDIO */
+  .btn-audio { display:inline-flex; align-items:center; gap:.5rem; background:linear-gradient(135deg,var(--green-accent),var(--green-light)); color:white; border:none; border-radius:30px; padding:.7rem 1.5rem; font-family:'Lato',sans-serif; font-size:.95rem; font-weight:700; cursor:pointer; transition:all .25s; box-shadow:0 4px 15px rgba(90,122,58,.3); }
+  .btn-audio:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(90,122,58,.4); }
+  .btn-audio.playing { background:linear-gradient(135deg,#c0392b,#e74c3c); }
+
+  /* PDF BUTTON */
+  .btn-pdf { display:inline-flex; align-items:center; gap:.6rem; background:linear-gradient(135deg,var(--brown-dark),var(--brown-mid)); color:var(--beige-light); border:none; border-radius:10px; padding:.85rem 2rem; font-family:'Lato',sans-serif; font-size:.95rem; font-weight:700; cursor:pointer; transition:all .25s; box-shadow:0 4px 15px rgba(74,46,26,.3); margin-top:1.5rem; }
+  .btn-pdf:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(74,46,26,.4); background:linear-gradient(135deg,var(--brown-mid),var(--green-accent)); }
+  .btn-area { text-align:center; padding:1rem 0 2rem; display:flex; flex-direction:column; align-items:center; gap:.75rem; }
+
+  /* QUOTE */
+  .quote-section { background:linear-gradient(135deg,var(--brown-dark) 0%,var(--brown-mid) 50%,var(--green-accent) 100%); border-radius:16px; padding:3rem 4rem; text-align:center; position:relative; overflow:hidden; margin-top:2rem; }
+  .quote-section::before { content:'"'; font-family:'Playfair Display',serif; font-size:15rem; color:rgba(255,255,255,.06); position:absolute; top:-3rem; left:1rem; line-height:1; }
+  .quote-text { font-family:'Playfair Display',serif; font-size:clamp(1.1rem,2.5vw,1.5rem); color:var(--beige-light); font-style:italic; line-height:1.6; position:relative; z-index:1; max-width:700px; margin:0 auto; }
+  .quote-sub { font-size:.9rem; color:var(--brown-light); margin-top:1.5rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; position:relative; z-index:1; }
+  .quote-emoji { font-size:2.5rem; margin-bottom:1rem; }
+  .xalo-tag { display:inline-flex; align-items:center; gap:.4rem; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.2); border-radius:20px; padding:.35rem 1rem; font-size:.85rem; color:var(--beige-light); margin-top:1rem; position:relative; z-index:1; }
+
+  footer { background:var(--brown-dark); color:var(--beige-dark); text-align:center; padding:1.25rem 2rem; font-size:.85rem; letter-spacing:.05em; }
+  footer strong { color:var(--brown-light); }
+
+  ::-webkit-scrollbar { width:6px; }
+  ::-webkit-scrollbar-track { background:var(--beige-mid); }
+  ::-webkit-scrollbar-thumb { background:var(--brown-light); border-radius:3px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="project-label">☕ Projecte Direcció 2026–2030 · CEIP Serra de Bèrnia · Xaló</div>
+    <h1>Cafeteria a l'escola<br><span>Aprenentatge Servei</span></h1>
+    <div class="header-sub">Inclusió educativa · Aprenentatge funcional · Vinculació comunitària</div>
+  </div>
+  <div class="coffee-icon"><span>☕</span><span style="font-size:4rem">🍞</span></div>
+</header>
+
+<div class="container">
+  <aside>
+    <div class="nav-area">
+    <div class="nav-title">Navegació</div>
+    <div class="nav-item active" onclick="showSection('projecte',this)"><span class="nav-icon">📖</span> Explicació del Projecte</div>
+    <div class="nav-item" onclick="showSection('rubrica',this)"><span class="nav-icon">📋</span> Rúbrica Alumnat</div>
+    <div class="nav-item" onclick="showSection('autoavaluacio',this)"><span class="nav-icon">⭐</span> Autoavaluació</div>
+    </div>
+    <!-- Vineyard illustration -->
+    <div class="aside-illustration">
+      <svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
+        <!-- Ground -->
+        <rect x="0" y="130" width="200" height="30" fill="#3a2010" rx="2"/>
+        <!-- Main trunk left vine -->
+        <line x1="30" y1="130" x2="30" y2="60" stroke="#b07d4b" stroke-width="4" stroke-linecap="round"/>
+        <!-- Main trunk center vine -->
+        <line x1="100" y1="130" x2="100" y2="50" stroke="#b07d4b" stroke-width="4" stroke-linecap="round"/>
+        <!-- Main trunk right vine -->
+        <line x1="170" y1="130" x2="170" y2="60" stroke="#b07d4b" stroke-width="4" stroke-linecap="round"/>
+        <!-- Horizontal wire -->
+        <line x1="10" y1="65" x2="190" y2="65" stroke="#d4a76a" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <!-- Wire 2 -->
+        <line x1="10" y1="85" x2="190" y2="85" stroke="#d4a76a" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/>
+        <!-- Left vine branches -->
+        <path d="M30,90 Q10,75 15,60" stroke="#7a9a55" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M30,80 Q50,65 45,50" stroke="#7a9a55" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- Center vine branches -->
+        <path d="M100,95 Q80,78 82,62" stroke="#7a9a55" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M100,90 Q120,72 118,56" stroke="#7a9a55" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M100,75 Q100,58 98,45" stroke="#7a9a55" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- Right vine branches -->
+        <path d="M170,90 Q150,73 152,58" stroke="#7a9a55" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M170,80 Q188,65 185,52" stroke="#7a9a55" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- Left leaves -->
+        <ellipse cx="13" cy="57" rx="9" ry="7" fill="#5a7a3a" transform="rotate(-20,13,57)"/>
+        <ellipse cx="47" cy="47" rx="9" ry="7" fill="#6a9a45" transform="rotate(15,47,47)"/>
+        <ellipse cx="22" cy="72" rx="7" ry="5" fill="#4a6a2a" transform="rotate(-35,22,72)"/>
+        <!-- Center leaves -->
+        <ellipse cx="80" cy="59" rx="9" ry="7" fill="#5a7a3a" transform="rotate(-10,80,59)"/>
+        <ellipse cx="120" cy="53" rx="9" ry="7" fill="#6a9a45" transform="rotate(20,120,53)"/>
+        <ellipse cx="97" cy="42" rx="8" ry="6" fill="#4a6a2a" transform="rotate(5,97,42)"/>
+        <ellipse cx="105" cy="68" rx="7" ry="5" fill="#5a7a3a" transform="rotate(-15,105,68)"/>
+        <!-- Right leaves -->
+        <ellipse cx="150" cy="55" rx="9" ry="7" fill="#5a7a3a" transform="rotate(-15,150,55)"/>
+        <ellipse cx="186" cy="49" rx="9" ry="7" fill="#6a9a45" transform="rotate(25,186,49)"/>
+        <ellipse cx="162" cy="70" rx="7" ry="5" fill="#4a6a2a" transform="rotate(30,162,70)"/>
+        <!-- Grapes left -->
+        <circle cx="14" cy="68" r="4" fill="#6a3a7a" opacity="0.85"/>
+        <circle cx="21" cy="66" r="3.5" fill="#7a4a8a" opacity="0.85"/>
+        <circle cx="17" cy="75" r="4" fill="#5a2a6a" opacity="0.85"/>
+        <circle cx="24" cy="73" r="3.5" fill="#6a3a7a" opacity="0.85"/>
+        <circle cx="10" cy="75" r="3" fill="#7a4a8a" opacity="0.8"/>
+        <!-- Grapes center -->
+        <circle cx="83" cy="72" r="4" fill="#6a3a7a" opacity="0.85"/>
+        <circle cx="90" cy="70" r="3.5" fill="#7a4a8a" opacity="0.85"/>
+        <circle cx="86" cy="79" r="4" fill="#5a2a6a" opacity="0.85"/>
+        <circle cx="93" cy="77" r="3.5" fill="#6a3a7a" opacity="0.85"/>
+        <circle cx="79" cy="79" r="3" fill="#7a4a8a" opacity="0.8"/>
+        <!-- Grapes right -->
+        <circle cx="153" cy="68" r="4" fill="#6a3a7a" opacity="0.85"/>
+        <circle cx="160" cy="66" r="3.5" fill="#7a4a8a" opacity="0.85"/>
+        <circle cx="156" cy="75" r="4" fill="#5a2a6a" opacity="0.85"/>
+        <circle cx="163" cy="73" r="3.5" fill="#6a3a7a" opacity="0.85"/>
+        <circle cx="148" cy="74" r="3" fill="#7a4a8a" opacity="0.8"/>
+        <!-- Posts -->
+        <rect x="28" y="60" width="4" height="72" fill="#8a5a2a" rx="2"/>
+        <rect x="98" y="48" width="4" height="84" fill="#8a5a2a" rx="2"/>
+        <rect x="168" y="58" width="4" height="74" fill="#8a5a2a" rx="2"/>
+        <!-- Small text label -->
+        <text x="100" y="150" text-anchor="middle" font-family="serif" font-size="9" fill="#d4a76a" opacity="0.8">Xaló · Marina Alta</text>
+      </svg>
+    </div>
+  </aside>
+
+  <main>
+
+    <!-- PROJECTE -->
+    <div id="projecte" class="section active">
+      <div class="section-header">
+        <div class="section-icon">☕</div>
+        <div><h2>El Projecte</h2><p>Cafeteria a l'escola · Aprenentatge Servei · CEIP Serra de Bèrnia</p></div>
+      </div>
+      <div class="info-card">
+        <h3><span class="card-num">1</span> Dades identificatives</h3>
+        <p>Centre CEIP Serra de Bèrnia, Xaló (Alacant). Etapa Educació Primària. El projecte és coordinat per l'equip docent d'atenció a la diversitat, en l'àmbit de la inclusió educativa, l'aprenentatge servei i la vinculació comunitària.</p>
+      </div>
+      <div class="info-card">
+        <h3><span class="card-num">2</span> Justificació pedagògica</h3>
+        <p>El projecte naix de la necessitat d'oferir a l'alumnat amb necessitats educatives especials experiències d'aprenentatge reals, funcionals i contextualitzades. Mitjançant la creació d'un servei real de cafeteria interna, l'alumnat desenvolupa habilitats personals, socials i acadèmiques mentre presta un servei útil al professorat del centre.</p>
+      </div>
+      <div class="info-card" style="border-left-color:var(--green-accent)">
+        <h3><span class="card-num" style="background:var(--green-accent)">3</span> Fonamentació normativa</h3>
+        <div class="badge-list">
+          <span class="badge">Educació inclusiva</span><span class="badge">Model competencial</span><span class="badge">DUA</span><span class="badge">Aprenentatge Servei</span>
+        </div>
+      </div>
+      <div class="info-card">
+        <h3><span class="card-num">4</span> Objectius generals</h3>
+        <ul>
+          <li>Promoure la inclusió real de l'alumnat amb necessitats educatives especials</li>
+          <li>Afavorir l'autonomia personal i social</li>
+          <li>Desenvolupar competències clau en contextos reals</li>
+          <li>Gestionar encàrrecs i responsabilitats</li>
+          <li>Millorar habilitats comunicatives i matemàtiques funcionals</li>
+          <li>Conéixer i interactuar amb el comerç local de Xaló</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3><span class="card-num">5</span> Descripció del servei</h3>
+        <div class="process-steps">
+          <div class="step"><div class="step-num">1</div>Recollida d'encàrrecs a les aules</div>
+          <div class="step"><div class="step-num">2</div>Registre i càlcul de comandes</div>
+          <div class="step"><div class="step-num">3</div>Compra de productes de quilòmetre zero al municipi</div>
+          <div class="step"><div class="step-num">4</div>Gestió econòmica real (pagament, canvi, control de despeses)</div>
+          <div class="step"><div class="step-num">5</div>Elaboració d'esmorzars i dinars</div>
+          <div class="step"><div class="step-num">6</div>Distribució i servei al professorat</div>
+          <div class="step"><div class="step-num">7</div>Valoració final del treball</div>
+        </div>
+      </div>
+      <div class="info-card" style="border-left-color:var(--green-accent)">
+        <h3><span class="card-num" style="background:var(--green-accent)">6</span> Competències clau</h3>
+        <div class="badge-list">
+          <span class="badge">Comunicació lingüística</span><span class="badge">Competència matemàtica</span><span class="badge">Competència personal</span><span class="badge">Competència ciutadana</span><span class="badge">Competència emprenedora</span><span class="badge">Expressió cultural</span>
+        </div>
+      </div>
+      <div class="info-card">
+        <h3><span class="card-num">7</span> Impacte educatiu i social</h3>
+        <ul>
+          <li><strong>En l'alumnat:</strong> Augment de l'autoestima, major autonomia, millora de les habilitats socials</li>
+          <li><strong>En el centre:</strong> Cultura inclusiva real, cohesió entre etapes educatives</li>
+          <li><strong>En el municipi:</strong> Dinamització del comerç local, relació escola-poble, sensibilització envers la diversitat</li>
+        </ul>
+      </div>
+      <div class="quote-section">
+        <div class="quote-emoji">🌿</div>
+        <div class="quote-text">"Sentir-se útil, necessari i visible per a la seua comunitat és el dret de tots els xiquets i xiquetes, i el motor més poderós per a l'aprenentatge real."</div>
+        <div class="quote-sub">Cafeteria a l'escola · Xaló · CEIP Serra de Bèrnia</div>
+        <div class="xalo-tag">📍 Xaló, Alacant · Projecte Direcció 2026–2030</div>
+      </div>
+    </div>
+
+    <!-- RÚBRICA -->
+    <div id="rubrica" class="section">
+      <div class="section-header">
+        <div class="section-icon">📋</div>
+        <div><h2>Rúbrica d'Avaluació</h2><p>Avaluació docent · Projecte Cafeteria a l'escola</p></div>
+      </div>
+      <div class="student-fields">
+        <div class="field-group"><label>Alumne/a</label><input type="text" id="r_alumne" placeholder="Nom i cognoms..."></div>
+        <div class="field-group"><label>Curs</label>
+          <select id="r_curs" class="base-input">
+            <option value="">Selecciona curs...</option>
+            <option value="1r de Primària">1r de Primària</option>
+            <option value="2n de Primària">2n de Primària</option>
+            <option value="3r de Primària">3r de Primària</option>
+            <option value="4t de Primària">4t de Primària</option>
+            <option value="5é de Primària">5é de Primària</option>
+            <option value="6é de Primària">6é de Primària</option>
+          </select>
+        </div>
+        <div class="field-group"><label>Període</label>
+          <select id="r_periode" class="base-input">
+            <option value="">Selecciona trimestre...</option>
+            <option value="Primer Trimestre">Primer Trimestre</option>
+            <option value="Segon Trimestre">Segon Trimestre</option>
+            <option value="Tercer Trimestre">Tercer Trimestre</option>
+          </select>
+        </div>
+      </div>
+      <div class="scale-legend">
+        <span style="font-size:.8rem;font-weight:700;color:var(--brown-mid);margin-right:.5rem">ESCALA:</span>
+        <div class="scale-item"><div class="scale-dot" style="background:var(--c1)">1</div><span style="color:var(--c1)">Inicial</span></div>
+        <div class="scale-item"><div class="scale-dot" style="background:var(--c2)">2</div><span style="color:var(--c2)">Bàsic</span></div>
+        <div class="scale-item"><div class="scale-dot" style="background:var(--c3)">3</div><span style="color:var(--c3)">Adequat</span></div>
+        <div class="scale-item"><div class="scale-dot" style="background:var(--c4)">4</div><span style="color:var(--c4)">Excel·lent</span></div>
+      </div>
+
+      <div class="rubric-block"><div class="rubric-header">🧍 1. Autonomia Personal i Responsabilitat</div>
+        <table class="rubric-table"><thead><tr><th>Indicador</th><th class="th1">1 Inicial</th><th class="th2">2 Bàsic</th><th class="th3">3 Adequat</th><th class="th4">4 Excel·lent</th></tr></thead><tbody id="bloc1-rows"></tbody></table></div>
+      <div class="rubric-block"><div class="rubric-header">💬 2. Competència Social i Comunicativa</div>
+        <table class="rubric-table"><thead><tr><th>Indicador</th><th class="th1">1 Inicial</th><th class="th2">2 Bàsic</th><th class="th3">3 Adequat</th><th class="th4">4 Excel·lent</th></tr></thead><tbody id="bloc2-rows"></tbody></table></div>
+      <div class="rubric-block"><div class="rubric-header">🔢 3. Competència Matemàtica Funcional</div>
+        <table class="rubric-table"><thead><tr><th>Indicador</th><th class="th1">1 Inicial</th><th class="th2">2 Bàsic</th><th class="th3">3 Adequat</th><th class="th4">4 Excel·lent</th></tr></thead><tbody id="bloc3-rows"></tbody></table></div>
+      <div class="rubric-block"><div class="rubric-header">☕ 4. Execució del Servei</div>
+        <table class="rubric-table"><thead><tr><th>Indicador</th><th class="th1">1 Inicial</th><th class="th2">2 Bàsic</th><th class="th3">3 Adequat</th><th class="th4">4 Excel·lent</th></tr></thead><tbody id="bloc4-rows"></tbody></table></div>
+      <div class="rubric-block"><div class="rubric-header">🤝 5. Treball en Equip</div>
+        <table class="rubric-table"><thead><tr><th>Indicador</th><th class="th1">1 Inicial</th><th class="th2">2 Bàsic</th><th class="th3">3 Adequat</th><th class="th4">4 Excel·lent</th></tr></thead><tbody id="bloc5-rows"></tbody></table></div>
+      <div class="rubric-block"><div class="rubric-header">✨ 6. Implicació i Actitud</div>
+        <table class="rubric-table"><thead><tr><th>Indicador</th><th class="th1">1 Inicial</th><th class="th2">2 Bàsic</th><th class="th3">3 Adequat</th><th class="th4">4 Excel·lent</th></tr></thead><tbody id="bloc6-rows"></tbody></table></div>
+
+      <div class="rubric-block">
+        <div class="rubric-header">📝 Valoració Global</div>
+        <table class="rubric-table"><tbody>
+          <tr class="obs-row"><td colspan="5"><span class="obs-label-small">Valoració global docent</span><textarea class="obs-input" id="valoracio_global" rows="3" placeholder="Escriu la valoració global..."></textarea></td></tr>
+          <tr class="obs-row"><td colspan="5"><span class="obs-label-small">Propostes de millora</span><textarea class="obs-input" id="millores_global" rows="3" placeholder="Propostes de millora..."></textarea></td></tr>
+          <tr class="obs-row"><td colspan="5">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+              <div><span class="obs-label-small">Signatura docent</span><input type="text" id="signatura" placeholder="Signatura..." class="base-input"></div>
+              <div><span class="obs-label-small">Data</span><input type="date" id="data_sign" class="base-input"></div>
+            </div>
+          </td></tr>
+        </tbody></table>
+      </div>
+
+      <div class="ai-box">
+        <h3>✉️ Missatge qualitatiu per a la família</h3>
+        <textarea id="ai-family-message" class="ai-message-edit" placeholder="Fes clic a 'Generar' per crear el missatge amb IA, o escriu-lo directament aquí..."></textarea>
+        <button class="btn-generate" id="btn-gen-family" onclick="generateFamilyMessage()">✨ Generar missatge per a la família</button>
+      </div>
+
+      <div class="btn-area">
+        <button class="btn-pdf" onclick="imprimirRubrica()">🖨️ Generar PDF / Imprimir Rúbrica</button>
+      </div>
+    </div>
+
+    <!-- AUTOAVALUACIÓ -->
+    <div id="autoavaluacio" class="section">
+      <div class="section-header">
+        <div class="section-icon">⭐</div>
+        <div><h2>Autoavaluació amb Pictogrames</h2><p>Per l'alumnat · Projecte Cafeteria a l'escola</p></div>
+      </div>
+      <div class="student-fields">
+        <div class="field-group"><label>Alumne/a</label><input type="text" id="a_alumne" placeholder="El teu nom..."></div>
+        <div class="field-group"><label>Data</label><input type="date" id="a_data"></div>
+        <div class="field-group"><label>Curs</label>
+          <select id="a_curs" class="base-input">
+            <option value="">La teua classe...</option>
+            <option value="1r de Primària">1r de Primària</option>
+            <option value="2n de Primària">2n de Primària</option>
+            <option value="3r de Primària">3r de Primària</option>
+            <option value="4t de Primària">4t de Primària</option>
+            <option value="5é de Primària">5é de Primària</option>
+            <option value="6é de Primària">6é de Primària</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="picto-section"><div class="picto-header color1">🧍 Autonomia</div>
+        <table class="picto-table"><thead><tr><th>Tasca</th><th>😟<br><small>Necessit ajuda</small></th><th>😐<br><small>Amb ajuda</small></th><th>🙂<br><small>Ho faig sol/a</small></th><th>😊<br><small>Ho faig i ajude</small></th></tr></thead><tbody id="auto-autonomia"></tbody></table></div>
+      <div class="picto-section"><div class="picto-header color2">💬 Comunicació</div>
+        <table class="picto-table"><thead><tr><th>Tasca</th><th>😟</th><th>😐</th><th>🙂</th><th>😊</th></tr></thead><tbody id="auto-comunicacio"></tbody></table></div>
+      <div class="picto-section"><div class="picto-header color3">💰 Matemàtiques</div>
+        <table class="picto-table"><thead><tr><th>Tasca</th><th>😟</th><th>😐</th><th>🙂</th><th>😊</th></tr></thead><tbody id="auto-mates"></tbody></table></div>
+      <div class="picto-section"><div class="picto-header color4">☕ Tasques de Cafeteria</div>
+        <table class="picto-table"><thead><tr><th>Tasca</th><th>😟</th><th>😐</th><th>🙂</th><th>😊</th></tr></thead><tbody id="auto-cafeteria"></tbody></table></div>
+      <div class="picto-section"><div class="picto-header color5">🤝 Treball en Equip</div>
+        <table class="picto-table"><thead><tr><th>Tasca</th><th>😟</th><th>😐</th><th>🙂</th><th>😊</th></tr></thead><tbody id="auto-equip"></tbody></table></div>
+
+      <div class="feeling-section">
+        <h3>⭐ Com m'he sentit avui?</h3>
+        <div class="feeling-faces">
+          <input type="radio" name="feeling" id="f1" class="face-radio" value="1"><label for="f1" class="face-label">😢<span>Malament</span></label>
+          <input type="radio" name="feeling" id="f2" class="face-radio" value="2"><label for="f2" class="face-label">😕<span>Regular</span></label>
+          <input type="radio" name="feeling" id="f3" class="face-radio" value="3"><label for="f3" class="face-label">😐<span>Normal</span></label>
+          <input type="radio" name="feeling" id="f4" class="face-radio" value="4"><label for="f4" class="face-label">🙂<span>Bé</span></label>
+          <input type="radio" name="feeling" id="f5" class="face-radio" value="5"><label for="f5" class="face-label">😄<span>Molt bé!</span></label>
+        </div>
+        <div class="text-fields-auto">
+          <div><label>⭐ El que millor he fet:</label><textarea id="millor_fet" placeholder="Escriu aquí..."></textarea></div>
+          <div><label>🎯 El que vull millorar:</label><textarea id="vull_millorar" placeholder="Escriu aquí..."></textarea></div>
+        </div>
+        <div style="margin-top:1rem">
+          <label style="display:block;font-size:.8rem;font-weight:700;color:var(--brown-mid);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.4rem">✏️ Signatura</label>
+          <input type="text" id="a_signatura" placeholder="Signatura de l'alumne/a..." class="base-input" style="width:300px">
+        </div>
+      </div>
+
+      <div class="motivational-box">
+        <h3>🌟 El teu missatge especial d'avui</h3>
+        <textarea id="motivational-message" class="motivational-edit" placeholder="Fes clic a 'Generar' per rebre el teu missatge, o escriu-lo directament aquí..."></textarea>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;align-items:center;margin-top:1rem">
+          <button class="btn-generate" id="btn-gen-motiv" onclick="generateMotivationalMessage()">🌟 Generar el meu missatge!</button>
+          <button class="btn-audio" id="btn-audio" onclick="toggleAudio()" style="display:none">🔊 Escoltar el missatge</button>
+        </div>
+      </div>
+
+      <div class="btn-area">
+        <button class="btn-pdf" onclick="imprimirAutoavaluacio()">🖨️ Generar PDF / Imprimir Autoavaluació</button>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<footer>
+  CEIP Serra de Bèrnia · Xaló · Projecte Direcció 2026–2030 · <strong>Catalina Ferrer Mestre</strong>
+</footer>
+
+<script>
+const blocs = {
+  bloc1:{nom:"Autonomia Personal i Responsabilitat",indicadors:["Inicia tasques","Finalitza tasques","Assumeix responsabilitats","Cuida materials"]},
+  bloc2:{nom:"Competència Social i Comunicativa",indicadors:["Saluda i s'acomiada adequadament","S'expressa amb claredat","Escolta activament","Interactua amb respecte"]},
+  bloc3:{nom:"Competència Matemàtica Funcional",indicadors:["Comprén preus","Calcula totals","Dona canvi","Registra comandes"]},
+  bloc4:{nom:"Execució del Servei",indicadors:["Segueix la seqüència de treball","Manté higiene","Organitza materials","Serveix correctament"]},
+  bloc5:{nom:"Treball en Equip",indicadors:["Respecta torns","Coopera amb companys","Accepta ajuda","Ajuda altres"]},
+  bloc6:{nom:"Implicació i Actitud",indicadors:["Mostra interés","Manté esforç","Accepta correccions","Gaudeix de l'activitat"]}
+};
+const autoBlocs={
+  "auto-autonomia":["Comence la feina","Acabe la feina","Cuide materials"],
+  "auto-comunicacio":["Salude","Parle clar","Escolte"],
+  "auto-mates":["Entenc preus","Calcule diners","Done canvi"],
+  "auto-cafeteria":["Prepare comandes","Mantinc higiene","Servisc bé"],
+  "auto-equip":["Respecte torns","Ajude companys","Treball en grup"]
+};
+
+function buildRubricBloc(blocId,indicadors){
+  const tbody=document.getElementById(blocId+'-rows');
+  if(!tbody)return;
+  indicadors.forEach((ind,i)=>{
+    const row=document.createElement('tr');
+    const cls=['rl1','rl2','rl3','rl4'];
+    let cells=`<td>${ind}</td>`;
+    for(let v=1;v<=4;v++){
+      const id=`${blocId}_${i}_${v}`;
+      cells+=`<td><input type="radio" class="radio-btn" name="${blocId}_${i}" id="${id}" value="${v}"><label class="radio-label ${cls[v-1]}" for="${id}">${v}</label></td>`;
+    }
+    row.innerHTML=cells;
+    tbody.appendChild(row);
+    const obs=document.createElement('tr');
+    obs.className='obs-row';
+    obs.innerHTML=`<td colspan="5"><span class="obs-label-small">Observacions</span><textarea class="obs-input" id="${blocId}_obs_${i}" placeholder="Observacions sobre '${ind}'..."></textarea></td>`;
+    tbody.appendChild(obs);
+  });
+}
+Object.entries(blocs).forEach(([k,v])=>buildRubricBloc(k,v.indicadors));
+
+function buildAutoBloc(tbodyId,tasques){
+  const tbody=document.getElementById(tbodyId);
+  if(!tbody)return;
+  const emojis=['😟','😐','🙂','😊'];
+  tasques.forEach((tasca,i)=>{
+    const row=document.createElement('tr');
+    let cells=`<td>${tasca}</td>`;
+    for(let v=0;v<4;v++){
+      const id=`${tbodyId}_${i}_${v}`;
+      cells+=`<td><input type="radio" class="picto-check" name="${tbodyId}_${i}" id="${id}" value="${v}"><label class="picto-label" for="${id}"><span class="picto-emoji">${emojis[v]}</span></label></td>`;
+    }
+    row.innerHTML=cells;
+    tbody.appendChild(row);
+  });
+}
+Object.entries(autoBlocs).forEach(([k,v])=>buildAutoBloc(k,v));
+
+function showSection(id,el){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function collectRubricData(){
+  const alumne=document.getElementById('r_alumne').value||"l'alumne/a";
+  const results={};
+  Object.entries(blocs).forEach(([key,val])=>{
+    results[key]={nom:val.nom,indicadors:[]};
+    val.indicadors.forEach((ind,i)=>{
+      const r=document.querySelector(`input[name="${key}_${i}"]:checked`);
+      results[key].indicadors.push({nom:ind,valor:r?parseInt(r.value):null});
+    });
+  });
+  return{alumne,results};
+}
+
+let familyMessageText='';
+async function generateFamilyMessage(){
+  const btn=document.getElementById('btn-gen-family');
+  const box=document.getElementById('ai-family-message');
+  const{alumne,results}=collectRubricData();
+  const labels=['','Inicial','Bàsic','Adequat','Excel·lent'];
+  let summary='';
+  Object.entries(results).forEach(([,bloc])=>{
+    summary+=`\n${bloc.nom}:\n`;
+    bloc.indicadors.forEach(ind=>{if(ind.valor)summary+=`  - ${ind.nom}: ${labels[ind.valor]}\n`;});
+  });
+  const obs=document.getElementById('valoracio_global').value;
+  const millores=document.getElementById('millores_global').value;
+  btn.disabled=true; btn.textContent='⏳ Generant...';
+  box.placeholder='Generant el missatge per a la família...';
+  box.value='';
+  try{
+    const res=await fetch("https://api.anthropic.com/v1/messages",{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        model:"claude-sonnet-4-20250514",max_tokens:1000,
+        messages:[{role:"user",content:`Ets docent del CEIP Serra de Bèrnia de Xaló (Alacant). Redacta un missatge qualitatiu curt i càlid per a la família de ${alumne}, participant del projecte d'Aprenentatge Servei "Cafeteria a l'escola".
+
+Usa sempre llenguatge inclusiu (el seu fill/la seua filla, l'alumne/a, etc.). El missatge ha de ser proper, positiu, destacar punts forts, mencionar àrees de creixement amb delicadesa, i remarcar la importància del projecte per a la inclusió i la connexió amb Xaló. 3-4 paràgrafs. En valencià.
+
+Dades d'avaluació:${summary}
+${obs?'Valoració docent: '+obs:''}
+${millores?'Propostes de millora: '+millores:''}
+
+Comença amb "Benvolguda família," i acaba amb una frase sobre l'impacte positiu del projecte per al seu fill/la seua filla i per al municipi de Xaló.`}]
+      })
+    });
+    const data=await res.json();
+    familyMessageText=data.content[0].text;
+    box.value=familyMessageText;
+    box.placeholder='';
+    btn.textContent='🔄 Regenerar missatge';
+  }catch(e){
+    box.value='';
+    box.placeholder='Error en generar el missatge. Comprova la connexió i torna a intentar-ho.';
+    btn.textContent='✨ Tornar a intentar';
+  }
+  btn.disabled=false;
+}
+
+let motivationalText='';
+async function generateMotivationalMessage(){
+  const btn=document.getElementById('btn-gen-motiv');
+  const box=document.getElementById('motivational-message');
+  const audiobtn=document.getElementById('btn-audio');
+  const alumne=document.getElementById('a_alumne').value||"l'alumne/a";
+  const feelingEl=document.querySelector('input[name="feeling"]:checked');
+  const fVal=feelingEl?parseInt(feelingEl.value):0;
+  const feelingLabels=['','malament','regular','normal','bé','molt bé'];
+  const feeling=fVal>0?feelingLabels[fVal]:null;
+  const millor=document.getElementById('millor_fet').value;
+  const millorar=document.getElementById('vull_millorar').value;
+  const emojisLabels=['Necessit ajuda','Amb ajuda','Ho faig sol/a','Ho faig i ajude'];
+  const tBlocNames={'auto-autonomia':'Autonomia','auto-comunicacio':'Comunicació','auto-mates':'Matemàtiques','auto-cafeteria':'Cafeteria','auto-equip':'Treball en equip'};
+  let autoSummary='';
+  Object.entries(autoBlocs).forEach(([key,tasques])=>{
+    autoSummary+=`\n${tBlocNames[key]}:\n`;
+    tasques.forEach((t,i)=>{
+      const r=document.querySelector(`input[name="${key}_${i}"]:checked`);
+      if(r)autoSummary+=`  - ${t}: ${emojisLabels[parseInt(r.value)]}\n`;
+    });
+  });
+  btn.disabled=true; btn.textContent='⏳ Generant...';
+  box.value='';
+  box.placeholder='Preparant el teu missatge especial...';
+  audiobtn.style.display='none'; stopAudio();
+  try{
+    const res=await fetch("https://api.anthropic.com/v1/messages",{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        model:"claude-sonnet-4-20250514",max_tokens:600,
+        messages:[{role:"user",content:`Ets un docent proper i motivador del CEIP Serra de Bèrnia de Xaló. Escriu un missatge motivacional curt i emocionant per a ${alumne}, un xiquet o xiqueta que participa en el projecte de Cafeteria a l'escola.
+
+El missatge ha de:
+- Ser senzill, càlid i fàcil d'entendre (per a un xiquet o xiqueta)
+- Usar el nom ${alumne} directament
+- Ressaltar que el seu treball és important per al col·legi i per al poble de Xaló
+- Ser molt positiu i encoratjador
+- Acabar amb una frase que reforce que és una persona molt valuosa i necessària per a la seua comunitat
+- Màxim 4-5 frases curtes. En valencià.
+
+La seua autoavaluació:${autoSummary}
+${feeling?'Com s\'ha sentit avui: '+feeling:''}
+${millor?'El que millor ha fet: '+millor:''}
+${millorar?'El que vol millorar: '+millorar:''}
+
+Comença amb "Hola ${alumne}! 🌟"`}]
+      })
+    });
+    const data=await res.json();
+    motivationalText=data.content[0].text;
+    box.value=motivationalText;
+    box.placeholder='';
+    audiobtn.style.display='inline-flex';
+    btn.textContent='🔄 Regenerar missatge';
+  }catch(e){
+    box.value='';
+    box.placeholder='Error. Comprova la connexió i torna a intentar-ho.';
+    btn.textContent='🌟 Tornar a intentar';
+  }
+  btn.disabled=false;
+}
+
+let isPlaying=false;
+function toggleAudio(){
+  if(isPlaying){stopAudio();return;}
+  const box=document.getElementById('motivational-message');
+  const text=box?box.value:'';
+  if(!text)return;
+  const btn=document.getElementById('btn-audio');
+  const utter=new SpeechSynthesisUtterance(text);
+  utter.lang='ca-ES'; utter.rate=0.88; utter.pitch=1.05;
+  utter.onstart=()=>{isPlaying=true;btn.textContent='⏹️ Parar el missatge';btn.classList.add('playing');};
+  utter.onend=utter.onerror=()=>{isPlaying=false;btn.textContent='🔊 Escoltar el missatge';btn.classList.remove('playing');};
+  window.speechSynthesis.speak(utter);
+}
+function stopAudio(){
+  window.speechSynthesis.cancel();isPlaying=false;
+  const btn=document.getElementById('btn-audio');
+  if(btn){btn.textContent='🔊 Escoltar el missatge';btn.classList.remove('playing');}
+}
+
+function imprimirRubrica(){
+  const pw=window.open('','_blank');
+  const alumne=document.getElementById('r_alumne').value||'____________________';
+  const curs=document.getElementById('r_curs').value||'____________';
+  const periode=document.getElementById('r_periode').value||'____________';
+  const valoracio=document.getElementById('valoracio_global').value||'—';
+  const millores=document.getElementById('millores_global').value||'—';
+  const signatura=document.getElementById('signatura').value||'';
+  const data_sign=document.getElementById('data_sign').value||'';
+  const fmsgEl=document.getElementById('ai-family-message');
+  const fmsg=fmsgEl&&fmsgEl.value?fmsgEl.value:null;
+  const blocIcons=["🧍","💬","🔢","☕","🤝","✨"];
+  const colorsMap=['#c0392b','#e67e22','#27ae60','#2980b9'];
+  const colPales=['#fdecea','#fef3e8','#eafaf1','#ebf5fb'];
+
+  let html=`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Rúbrica - ${alumne}</title>
+  <style>body{font-family:Arial,sans-serif;font-size:10px;color:#2c1a0e;padding:1.2cm}h1{font-size:15px;color:#4a2e1a;margin-bottom:4px}.meta{display:flex;gap:1.5cm;margin-bottom:10px;font-size:9px}.bloc{margin-bottom:10px;page-break-inside:avoid}.bloc-title{background:#4a2e1a;color:#faf5eb;padding:4px 8px;font-weight:bold;font-size:10px}table{width:100%;border-collapse:collapse}th{text-align:center;padding:4px;font-size:8px;text-transform:uppercase;border:1px solid #e8d5b0}th:first-child{text-align:left;padding-left:8px;background:#f2e8d0;color:#7a4f2d}td{border:1px solid #e8d5b0;padding:4px;text-align:center;font-size:9px}td:first-child{text-align:left;padding-left:8px}.check{display:inline-block;width:14px;height:14px;border-radius:50%;text-align:center;line-height:13px;font-size:7px;font-weight:bold;border:1.5px solid}.obs{background:#faf5eb;font-size:8px;color:#7a4f2d;padding:3px 8px;border:1px solid #e8d5b0;border-top:none;font-style:italic}.global{margin-top:10px;border:1px solid #e8d5b0;border-radius:4px;padding:8px}.global h3{color:#4a2e1a;font-size:10px;margin-bottom:4px}.global p{min-height:22px;color:#5a3e28;font-size:9px}.firma{display:flex;gap:2cm;margin-top:8px}.firma div{flex:1;border-top:1px solid #ccc;padding-top:3px;font-size:8px;color:#7a4f2d}.family-box{margin-top:12px;background:linear-gradient(135deg,#f0f9f4,#e8f4fd);border:1.5px solid #5a7a3a;border-radius:6px;padding:10px 14px;page-break-inside:avoid}.family-box h3{color:#5a7a3a;font-size:10px;margin-bottom:6px}.family-box p{font-size:9px;line-height:1.6;white-space:pre-wrap;color:#5a3e28}footer{margin-top:14px;text-align:center;font-size:7px;color:#b07d4b;border-top:1px solid #e8d5b0;padding-top:5px}</style></head><body>
+  <h1>📋 Rúbrica d'Avaluació · Cafeteria a l'escola</h1>
+  <div class="meta"><span><b>Alumne/a:</b> ${alumne}</span><span><b>Curs:</b> ${curs}</span><span><b>Període:</b> ${periode}</span></div>`;
+
+  Object.entries(blocs).forEach(([key,val],bi)=>{
+    html+=`<div class="bloc"><div class="bloc-title">${blocIcons[bi]} ${bi+1}. ${val.nom}</div><table><thead><tr>
+    <th>Indicador</th>
+    <th style="background:${colPales[0]};color:${colorsMap[0]}">1 Inicial</th>
+    <th style="background:${colPales[1]};color:${colorsMap[1]}">2 Bàsic</th>
+    <th style="background:${colPales[2]};color:${colorsMap[2]}">3 Adequat</th>
+    <th style="background:${colPales[3]};color:${colorsMap[3]}">4 Excel·lent</th>
+    </tr></thead><tbody>`;
+    val.indicadors.forEach((ind,i)=>{
+      html+=`<tr><td>${ind}</td>`;
+      for(let v=1;v<=4;v++){
+        const r=document.querySelector(`input[name="${key}_${i}"][value="${v}"]`);
+        const checked=r&&r.checked;
+        const c=colorsMap[v-1];
+        html+=`<td><span class="check" style="border-color:${c};${checked?`background:${c};color:white`:''}">${checked?v:''}</span></td>`;
+      }
+      html+=`</tr>`;
+      const obs=document.getElementById(`${key}_obs_${i}`);
+      if(obs&&obs.value)html+=`<tr><td colspan="5" class="obs">Obs: ${obs.value}</td></tr>`;
+    });
+    html+=`</tbody></table></div>`;
+  });
+
+  html+=`<div class="global"><h3>📝 Valoració Global</h3><p>${valoracio}</p><h3 style="margin-top:6px">🎯 Propostes de Millora</h3><p>${millores}</p></div>
+  <div class="firma"><div>Signatura docent: <b>${signatura}</b></div><div>Data: <b>${data_sign}</b></div></div>`;
+  if(fmsg)html+=`<div class="family-box"><h3>✉️ Missatge per a la família</h3><p>${fmsg}</p></div>`;
+  html+=`<footer>CEIP Serra de Bèrnia · Xaló · Projecte Direcció 2026–2030 · Catalina Ferrer Mestre</footer></body></html>`;
+  pw.document.write(html); pw.document.close(); setTimeout(()=>pw.print(),600);
+}
+
+function imprimirAutoavaluacio(){
+  const pw=window.open('','_blank');
+  const alumne=document.getElementById('a_alumne').value||'____________________';
+  const data=document.getElementById('a_data').value||'____________';
+  const curs=document.getElementById('a_curs').value||'____________';
+  const millor=document.getElementById('millor_fet').value||'—';
+  const millorar=document.getElementById('vull_millorar').value||'—';
+  const sign=document.getElementById('a_signatura').value||'';
+  const feelingEl=document.querySelector('input[name="feeling"]:checked');
+  const feelingEmojis=['','😢','😕','😐','🙂','😄'];
+  const feelingLabels=['','Malament','Regular','Normal','Bé','Molt bé!'];
+  const fVal=feelingEl?parseInt(feelingEl.value):0;
+  const emojis=['😟','😐','🙂','😊'];
+  const tBlocNames={'auto-autonomia':'🧍 Autonomia','auto-comunicacio':'💬 Comunicació','auto-mates':'💰 Matemàtiques','auto-cafeteria':'☕ Cafeteria','auto-equip':'🤝 Treball en equip'};
+  const bColors={'auto-autonomia':'#4a7a3a','auto-comunicacio':'#7a4f2d','auto-mates':'#3a6a7a','auto-cafeteria':'#7a3a4f','auto-equip':'#5a4a2d'};
+  const motEl=document.getElementById('motivational-message');
+  const mot=motEl&&motEl.value?motEl.value:null;
+
+  let html=`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Autoavaluació - ${alumne}</title>
+  <style>body{font-family:Arial,sans-serif;font-size:10px;color:#2c1a0e;padding:1.2cm}h1{font-size:14px;color:#4a2e1a;margin-bottom:4px}.meta{display:flex;gap:1.5cm;margin-bottom:10px;font-size:9px}.bloc{margin-bottom:10px;page-break-inside:avoid}.bloc-title{padding:4px 8px;font-weight:bold;font-size:10px;color:white}table{width:100%;border-collapse:collapse}th{background:#f2e8d0;text-align:center;padding:4px;font-size:8px;border:1px solid #e8d5b0}th:first-child{text-align:left;padding-left:8px}td{border:1px solid #e8d5b0;padding:5px 3px;text-align:center;font-size:9px}td:first-child{text-align:left;padding-left:8px;font-size:9px}.feeling-box{margin:8px 0;border:1px solid #e8d5b0;border-radius:4px;padding:8px}.text-grid{display:flex;gap:1cm;margin:6px 0}.text-grid div{flex:1}.text-grid label{font-weight:bold;font-size:8px;color:#7a4f2d;display:block;margin-bottom:2px}.text-grid p{font-size:9px;min-height:20px;color:#5a3e28;border-bottom:1px dashed #ccc}.mot-box{margin-top:10px;background:linear-gradient(135deg,#fff9f0,#fef5e7);border:1.5px solid #b07d4b;border-radius:6px;padding:10px 14px;page-break-inside:avoid}.mot-box h3{color:#7a4f2d;font-size:10px;margin-bottom:6px}.mot-box p{font-size:10px;line-height:1.6;white-space:pre-wrap;color:#4a2e1a}footer{margin-top:14px;text-align:center;font-size:7px;color:#b07d4b;border-top:1px solid #e8d5b0;padding-top:5px}</style></head><body>
+  <h1>⭐ Autoavaluació amb Pictogrames · Cafeteria a l'escola</h1>
+  <div class="meta"><span><b>Alumne/a:</b> ${alumne}</span><span><b>Data:</b> ${data}</span><span><b>Curs:</b> ${curs}</span></div>`;
+
+  Object.entries(autoBlocs).forEach(([key,tasques])=>{
+    html+=`<div class="bloc"><div class="bloc-title" style="background:${bColors[key]}">${tBlocNames[key]}</div>
+    <table><thead><tr><th>Tasca</th><th>😟 Necessit ajuda</th><th>😐 Amb ajuda</th><th>🙂 Sol/a</th><th>😊 I ajude</th></tr></thead><tbody>`;
+    tasques.forEach((t,i)=>{
+      html+=`<tr><td>${t}</td>`;
+      for(let v=0;v<4;v++){
+        const r=document.querySelector(`input[name="${key}_${i}"][value="${v}"]`);
+        html+=`<td style="font-size:1.2em">${r&&r.checked?emojis[v]:'·'}</td>`;
+      }
+      html+=`</tr>`;
+    });
+    html+=`</tbody></table></div>`;
+  });
+
+  html+=`<div class="feeling-box"><b style="font-size:10px">⭐ Com m'he sentit avui:</b>
+    <div style="font-size:1.8em;margin:4px 0">${fVal>0?feelingEmojis[fVal]+' '+feelingLabels[fVal]:'—'}</div>
+    <div class="text-grid">
+      <div><label>⭐ El que millor he fet:</label><p>${millor}</p></div>
+      <div><label>🎯 El que vull millorar:</label><p>${millorar}</p></div>
+    </div>
+    <div style="margin-top:6px;font-size:8px;color:#7a4f2d">Signatura: <b>${sign}</b></div>
+  </div>`;
+  if(mot)html+=`<div class="mot-box"><h3>🌟 El meu missatge especial d'avui</h3><p>${mot}</p></div>`;
+  html+=`<footer>CEIP Serra de Bèrnia · Xaló · Projecte Direcció 2026–2030 · Catalina Ferrer Mestre</footer></body></html>`;
+  pw.document.write(html); pw.document.close(); setTimeout(()=>pw.print(),600);
+}
+</script>
+</body>
+</html>
